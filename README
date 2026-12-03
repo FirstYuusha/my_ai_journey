@@ -1,0 +1,41 @@
+# 字符级 Mini-GPT (手写实现)
+
+## 1. 环境
+python 3.x / torch x.x
+pip install torch
+
+## 2. 文件说明
+week4_day2_ffn.py   FFN
+week4_day3.py       TransformerBlock
+week4_day4.py       正弦位置编码
+week4_day5.py       MiniGPT 组装
+week4_day6.py       训练 + 采样
+
+## 3. 运行顺序
+python week4_day2_test.py
+python week4_day3.py
+python week4_day4.py
+python week4_day5.py
+python week4_day6.py
+
+## 4. 实验记录
+配置: V=2272, C=32, ctx=64, L=2
+参数量: 98176
+步数: 950
+step 0 loss: 7.735
+final loss: 5.946
+单步耗时: x.xx s
+生成样例: "我 哒"
+
+## 5. 已知问题
+pre-ln两条之路分别是什么
+
+x+=...为什么报错
+
+[B,H,T,Dh]合并成[B,T,C],能不能不写contiguous
+
+位置编码为什么用register_buffer,而不是nn.parameter
+
+训练logits和y各要摊平成什么形状
+
+参数量计算
